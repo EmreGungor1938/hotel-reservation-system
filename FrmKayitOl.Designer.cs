@@ -67,7 +67,6 @@
             this.lblAdSoyad.Size = new System.Drawing.Size(79, 20);
             this.lblAdSoyad.TabIndex = 1;
             this.lblAdSoyad.Text = "Ad Soyad:";
-            this.lblAdSoyad.Click += new System.EventHandler(this.label2_Click);
             // 
             // lblEposta
             // 
@@ -152,6 +151,7 @@
             this.txtTelefon.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTelefon.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtTelefon.Location = new System.Drawing.Point(215, 220);
+            this.txtTelefon.MaxLength = 16;
             this.txtTelefon.Name = "txtTelefon";
             this.txtTelefon.Size = new System.Drawing.Size(300, 27);
             this.txtTelefon.TabIndex = 10;
@@ -161,6 +161,7 @@
             this.txtKullaniciAdi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtKullaniciAdi.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtKullaniciAdi.Location = new System.Drawing.Point(215, 320);
+            this.txtKullaniciAdi.MaxLength = 20;
             this.txtKullaniciAdi.Name = "txtKullaniciAdi";
             this.txtKullaniciAdi.Size = new System.Drawing.Size(300, 27);
             this.txtKullaniciAdi.TabIndex = 11;
@@ -170,6 +171,7 @@
             this.txtSifre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSifre.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtSifre.Location = new System.Drawing.Point(215, 370);
+            this.txtSifre.MaxLength = 64;
             this.txtSifre.Name = "txtSifre";
             this.txtSifre.PasswordChar = '*';
             this.txtSifre.Size = new System.Drawing.Size(300, 27);
@@ -180,6 +182,7 @@
             this.txtSifreTekrar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSifreTekrar.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.txtSifreTekrar.Location = new System.Drawing.Point(215, 420);
+            this.txtSifreTekrar.MaxLength = 64;
             this.txtSifreTekrar.Name = "txtSifreTekrar";
             this.txtSifreTekrar.PasswordChar = '*';
             this.txtSifreTekrar.Size = new System.Drawing.Size(300, 27);
@@ -252,6 +255,7 @@
             this.Name = "FrmKayitOl";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Arsuzlu Otel - Kayıt Ol";
+            this.Load += new System.EventHandler(this.FrmKayitOl_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

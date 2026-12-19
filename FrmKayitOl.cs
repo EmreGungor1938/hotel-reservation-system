@@ -13,20 +13,19 @@ namespace arifproje1
 {
     public partial class FrmKayitOl : Form
     {
+        // Kullanıcı bilgilerini saklayacak dosya yolu
+        string dosyaYolu = Path.Combine(Application.StartupPath, "kullanicilar.txt");
+        string[] kullanicilar;
+
         public FrmKayitOl()
         {
             InitializeComponent();
         }
 
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnKayitOl_Click(object sender, EventArgs e)
         {
             // Boş alan kontrolü
-            if (txtAdSoyad.Text.Trim() == "" ||
+            if (txtAdSoyad.Text.Trim() == "" || // Trim() metodu, baştaki ve sondaki boşlukları kaldırır.
                 txtEposta.Text.Trim() == "" ||
                 txtTelefon.Text.Trim() == "" ||
                 txtKullaniciAdi.Text.Trim() == "" ||
@@ -34,6 +33,122 @@ namespace arifproje1
                 txtSifreTekrar.Text.Trim() == "")
             {
                 MessageBox.Show("Lütfen tüm alanları doldurunuz.");
+                return;
+            }
+
+            // Ad Soyad ve Kullanıcı Adı kontrolü
+            // Ad soyad kontrolü
+            string adSoyad = txtAdSoyad.Text.Trim();
+
+            int harfSayisi = 0;
+            for (int i = 0; i < adSoyad.Length; i++)
+            {
+                if (char.IsLetter(adSoyad[i])) // 1 karakterin harf olup olmadığını kontrol eder.
+                {
+                    harfSayisi++;
+                }
+                else if (adSoyad[i] != ' ' &&
+                    adSoyad[i] != '-' &&
+                    adSoyad[i] != '\'' &&
+                    adSoyad[i] != '’')
+                {
+                    MessageBox.Show("Ad soyad alanında geçersiz karakter bulunmaktadır.");
+                    return;
+                }
+            }
+            if (harfSayisi < 2)
+            {
+                MessageBox.Show("Ad soyad alanında en az 2 harf bulunmalıdır.");
+                return;
+            }
+
+
+            //Telefon numarası kontrolü
+
+            string Telefon = txtTelefon.Text.Trim();
+
+            int baslangic = 0;
+            if (Telefon[0] == '+')
+            {
+                baslangic = 1; // '+' işareti varsa başlangıç indeksini 1 olarak ayarlar.
+            }
+            int rakamSayisi = Telefon.Length - baslangic;
+
+            if (rakamSayisi < 7 || rakamSayisi > 15)
+            {
+                MessageBox.Show("Telefon numarası 7-15 rakam arasında olmalıdır.");
+                return;
+            }
+            for (int i = baslangic; i < Telefon.Length; i++)
+            {
+                if (Telefon[i] < '0' || Telefon[i] > '9') // Unicode değerleri kullanarak rakam kontrolü yapıldı.
+                {
+                    MessageBox.Show("Telefon numarası sadece rakamlardan oluşmalıdır. Başında '+' işareti olabilir.");
+                    return;
+                }
+            }
+
+            // E-posta kontrolü
+            string eposta = txtEposta.Text.Trim();
+
+            int etSayisi = 0;
+            int etKonumu = -1;
+            int noktaKonumu = -1;
+
+            for (int i = 0; i < eposta.Length; i++)
+            {
+                if (eposta[i] == '@')
+                {
+                    etSayisi++;
+                    etKonumu = i;
+                }
+                if (eposta[i] == '.')
+                {
+                    noktaKonumu = i;
+                }
+                if (eposta[i] == ' ' || eposta[i] == ';')
+                {
+                    MessageBox.Show("E-posta adresi boşluk veya noktalı virgül içeremez.");
+                    return;
+                }
+            }
+            if (etSayisi != 1 ||
+                etKonumu < 1 ||
+                noktaKonumu <= etKonumu + 1 ||
+                noktaKonumu == eposta.Length - 1)
+            {
+                MessageBox.Show("E-posta adresi geçersiz.Geçerli bir e-posta adresi giriniz.");
+                return;
+            }
+
+            // Kullanıcı adı biçim kontrolü
+            string kullaniciAdi = txtKullaniciAdi.Text.Trim();
+
+            if (kullaniciAdi.Length < 3 || kullaniciAdi.Length > 20)
+            {
+                MessageBox.Show("Kullanıcı adı 3 ile 20 karakter arasında olmalıdır.");
+                return;
+            }
+
+            int harfVeyaRakamSayisi = 0;
+
+            for (int i = 0; i < kullaniciAdi.Length; i++)
+            {
+                if (char.IsLetterOrDigit(kullaniciAdi[i]))
+                {
+                    harfVeyaRakamSayisi++;
+                }
+                else if (kullaniciAdi[i] != '_' &&
+                         kullaniciAdi[i] != '.')
+                {
+                    MessageBox.Show("Kullanıcı adı yalnızca harf, rakam, nokta ve alt çizgi içerebilir.");
+                    return;
+                }
+            }
+
+            if (harfVeyaRakamSayisi == 0)
+            {
+                MessageBox.Show("Kullanıcı adı en az bir harf veya rakam içermelidir.");
                 return;
             }
 
@@ -50,8 +165,51 @@ namespace arifproje1
                 MessageBox.Show("Doğum tarihi gelecekte olamaz.");
                 return;
             }
+            //Kullanıcı adı kontrolü
+            // Güncel kullanıcı bilgilerini oku
+            kullanicilar = File.ReadAllLines(dosyaYolu);
 
-            
+            // Kullanıcı adı kontrolü
+            for (int i = 0; i < kullanicilar.Length; i++)
+            {
+                string[] bilgiler = kullanicilar[i].Split(';');
+
+                if (bilgiler.Length == 7)
+                {
+                    if (bilgiler[4].Trim().Equals(
+                        txtKullaniciAdi.Text.Trim(),
+                        StringComparison.OrdinalIgnoreCase)// Büyük /küçük harf duyarsız karşılaştırma yapıyor.
+                        )
+                    {
+                        MessageBox.Show("Bu kullanıcı adı zaten kullanılıyor.");
+                        return;
+                    }
+                    // E-posta benzersizlik kontrolü
+                    if (bilgiler[1].Trim().Equals(
+                        txtEposta.Text.Trim(),
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        MessageBox.Show("Bu e-posta adresi daha önce kullanılmış.");
+                        return;
+                    }
+
+                }
+            }
+            MessageBox.Show("Bilgiler kullanılabilir.");
+        }
+
+        private void FrmKayitOl_Load(object sender, EventArgs e)
+        {
+            // Kullanıcı dosyası yoksa oluştur
+            if (!File.Exists(dosyaYolu))
+            {
+                File.Create(dosyaYolu).Close();
+            }
+            // Dosyadaki kullanıcıları oku
+            else
+            {
+                kullanicilar = File.ReadAllLines(dosyaYolu);
+            }
         }
     }
 }
