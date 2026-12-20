@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
+using System.Globalization;
 
 namespace arifproje1
 {
@@ -195,7 +196,42 @@ namespace arifproje1
 
                 }
             }
-            MessageBox.Show("Bilgiler kullanılabilir.");
+            // Doğum tarihini gün.ay.yıl biçimine dönüştürür.
+            string dogumTarihi = dtpDogumTarihi.Value.ToString("dd.MM.yyyy");
+
+            // Şifre saklama yöntemi belirlendiğinde yapılacaktır. 
+            string sifre = "";
+
+            //Kayıt olan kişiye otomatik kullanıcı rolü ataması yapılır.
+            string rol = "Kullanıcı";
+
+            // 1. Dosya varsa içindeki satır sayısını sayıp 1 ekler, yoksa 1'den başlatır.
+            int siraNo = File.Exists(dosyaYolu) ? File.ReadAllLines(dosyaYolu).Length + 1 : 1;
+
+            // Kullanıcı bilgileri birleştirip saklanmasını sağlar.
+            string yeniKullanici = siraNo + "-)" + adSoyad + ";" +
+                eposta + ";" +
+                Telefon + ";" +
+                dogumTarihi + ";" +
+                kullaniciAdi + ";" +
+                sifre + ";" +
+                rol;
+            // Dosyanın sonuna yeni kullanıcı bilgilerini ekler.
+            string dosyaIcerigi = File.ReadAllText(dosyaYolu);// Dosyanın mevcut içeriğini oku
+
+            if (dosyaIcerigi.Length > 0 && !dosyaIcerigi.EndsWith("\n"))
+            {
+                File.AppendAllText(dosyaYolu, Environment.NewLine); // Dosya içeriği boş değilse ve son satır boş değilse yeni satır ekle
+            }
+
+            // Mevcut içeriği silmeden sonuna yeni kullanıcı bilgilerini ekler.
+            File.AppendAllText(dosyaYolu, yeniKullanici + Environment.NewLine);
+
+            // Kayıt işlemi tamamlandıktan sonra kullanıcıya bilgi verir.
+            MessageBox.Show("Kayıt işlemi başarılı. Kullanıcı girişi yapabilirsiniz.");
+
+            //Kayıt ekranını kapatır ve giriş ekranına yönlendirir.
+            this.Close();
         }
 
         private void FrmKayitOl_Load(object sender, EventArgs e)
