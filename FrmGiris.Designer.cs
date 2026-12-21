@@ -101,6 +101,7 @@
             this.btnGirisYap.TabIndex = 2;
             this.btnGirisYap.Text = "Giriş Yap";
             this.btnGirisYap.UseVisualStyleBackColor = false;
+            this.btnGirisYap.Click += new System.EventHandler(this.btnGirisYap_Click);
             // 
             // btnGeriDon
             // 
@@ -116,6 +117,7 @@
             this.btnGeriDon.TabIndex = 3;
             this.btnGeriDon.Text = "Geri Dön";
             this.btnGeriDon.UseVisualStyleBackColor = false;
+            this.btnGeriDon.Click += new System.EventHandler(this.btnGeriDon_Click);
             // 
             // FrmGiris
             // 

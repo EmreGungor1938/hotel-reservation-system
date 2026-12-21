@@ -44,7 +44,7 @@
             this.btnAdminGiris.ForeColor = System.Drawing.SystemColors.Control;
             this.btnAdminGiris.Name = "btnAdminGiris";
             this.btnAdminGiris.UseVisualStyleBackColor = false;
-            this.btnAdminGiris.Click += new System.EventHandler(this.btn1_Click);
+            this.btnAdminGiris.Click += new System.EventHandler(this.btnAdminGiris_Click);
             // 
             // btnKullaniciGiris
             // 
@@ -54,6 +54,7 @@
             this.btnKullaniciGiris.ForeColor = System.Drawing.SystemColors.Control;
             this.btnKullaniciGiris.Name = "btnKullaniciGiris";
             this.btnKullaniciGiris.UseVisualStyleBackColor = false;
+            this.btnKullaniciGiris.Click += new System.EventHandler(this.btnKullaniciGiris_Click);
             // 
             // btnKayitOl
             // 
