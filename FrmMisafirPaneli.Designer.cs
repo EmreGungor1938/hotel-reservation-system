@@ -165,6 +165,7 @@
             this.dtpGirisTarihi.Name = "dtpGirisTarihi";
             this.dtpGirisTarihi.Size = new System.Drawing.Size(175, 27);
             this.dtpGirisTarihi.TabIndex = 0;
+            this.dtpGirisTarihi.ValueChanged += new System.EventHandler(this.dtpGirisTarihi_ValueChanged);
             // 
             // dtpCikisTarihi
             // 
@@ -174,6 +175,7 @@
             this.dtpCikisTarihi.Name = "dtpCikisTarihi";
             this.dtpCikisTarihi.Size = new System.Drawing.Size(175, 27);
             this.dtpCikisTarihi.TabIndex = 1;
+            this.dtpCikisTarihi.ValueChanged += new System.EventHandler(this.dtpGirisTarihi_ValueChanged);
             // 
             // btnMusaitOdalariGoster
             // 
@@ -189,6 +191,7 @@
             this.btnMusaitOdalariGoster.TabIndex = 2;
             this.btnMusaitOdalariGoster.Text = "Müsait Odaları Göster";
             this.btnMusaitOdalariGoster.UseVisualStyleBackColor = false;
+            this.btnMusaitOdalariGoster.Click += new System.EventHandler(this.btnMusaitOdalariGoster_Click);
             // 
             // btnRezervasyonYap
             // 
@@ -554,6 +557,7 @@
             this.Name = "FrmMisafirPaneli";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Arsuzlu Otel - Misafir Paneli";
+            this.Load += new System.EventHandler(this.FrmMisafirPaneli_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
