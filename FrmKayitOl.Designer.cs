@@ -227,6 +227,7 @@
             this.btnGeriDon.TabIndex = 16;
             this.btnGeriDon.Text = "Geri Dön";
             this.btnGeriDon.UseVisualStyleBackColor = false;
+            this.btnGeriDon.Click += new System.EventHandler(this.btnGeriDon_Click);
             // 
             // FrmKayitOl
             // 

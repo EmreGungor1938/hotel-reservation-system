@@ -93,6 +93,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.Name = "FrmAnaMenu";
+            this.Load += new System.EventHandler(this.FrmAnaMenu_Load);
             this.ResumeLayout(false);
 
         }

@@ -247,5 +247,10 @@ namespace arifproje1
                 kullanicilar = File.ReadAllLines(dosyaYolu);
             }
         }
+
+        private void btnGeriDon_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
