@@ -199,11 +199,11 @@ namespace arifproje1
             // Doğum tarihini gün.ay.yıl biçimine dönüştürür.
             string dogumTarihi = dtpDogumTarihi.Value.ToString("dd.MM.yyyy");
 
-            // Şifre saklama yöntemi belirlendiğinde yapılacaktır. 
-            string sifre = "";
+            // Girilen şifrenin güvenli doğrulama bilgisini oluşturur.
+            string sifre = SifreIslemleri.Olustur(txtSifre.Text);
 
-            //Kayıt olan kişiye otomatik kullanıcı rolü ataması yapılır.
-            string rol = "Kullanıcı";
+            // Kayıt olan kişiye otomatik kullanıcı rolü atanır.
+            string rol = "kullanici";
 
             // 1. Dosya varsa içindeki satır sayısını sayıp 1 ekler, yoksa 1'den başlatır.
             int siraNo = File.Exists(dosyaYolu) ? File.ReadAllLines(dosyaYolu).Length + 1 : 1;
